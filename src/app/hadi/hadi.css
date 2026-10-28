@@ -1,0 +1,47 @@
+.hadi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 300px;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: 'Cinzel';
+  color: white;
+  border-top: 3px solid #4b6cb7;
+  border-radius: 20px;
+  background-image: url('/hero1.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+
+
+.hadi-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.hadi-info img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.hadi-info h2 {
+  font-size: 1.8rem;
+  letter-spacing: 0.2em;
+}
+
+.hadi-info p {
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  color: #c5c9d2;
+}
+
