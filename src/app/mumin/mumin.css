@@ -15,3 +15,34 @@
   background-size: cover;
   background-position: center;
 }
+
+.mumin-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.mumin-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 3rem;
+}
+
+.mumin-info h2 {
+  font-size: 1.8rem;
+  letter-spacing: 0.2em;
+}
+
+.mumin-info p {
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  color: #c5c9d2;
+}

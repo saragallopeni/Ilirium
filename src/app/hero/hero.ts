@@ -11,6 +11,15 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Members } from '../members/members';
 
+/** The three rings of the "atom": size, starting angle and how each one moves. */
+const RINGS = [
+  { radius: 3, rotation: [0.5, 0.3, 0], spin: [0.008, 0.006], wobbleSpeed: 0.7, phase: 0, wobbleTilt: 0.5, wobbleDepth: 0.5 },
+  { radius: 1.2, rotation: [1.2, 0.5, 0.8], spin: [-0.006, 0.009], wobbleSpeed: 0.9, phase: 2, wobbleTilt: 0.6, wobbleDepth: 0.7 },
+  { radius: 0.8, rotation: [0.8, 1.2, 1.5], spin: [0.004, -0.007], wobbleSpeed: 0.6, phase: 4, wobbleTilt: 0.45, wobbleDepth: 0.4 },
+] as const;
+
+type RingConfig = (typeof RINGS)[number];
+
 @Component({
   selector: 'app-hero',
   imports: [Members],
@@ -20,84 +29,59 @@ import { Members } from '../members/members';
 export class Hero implements AfterViewInit, OnDestroy {
   @ViewChild('scene') canvasRef!: ElementRef<HTMLCanvasElement>;
 
-  private renderer!: THREE.WebGLRenderer;
-  private scene!: THREE.Scene;
-  private camera!: THREE.PerspectiveCamera;
+  private renderer?: THREE.WebGLRenderer;
   private controls?: OrbitControls;
-
-  private atomGeometry!: THREE.TorusGeometry;
-  private atomMaterial!: THREE.MeshPhysicalMaterial;
-  private atom?: THREE.Mesh;
-
-  private atomGeometry1!: THREE.TorusGeometry;
-  private atomMaterial1!: THREE.MeshPhysicalMaterial;
-  private atom1?: THREE.Mesh;
-
-  private atomGeometry2!: THREE.TorusGeometry;
-  private atomMaterial2!: THREE.MeshPhysicalMaterial;
-  private atom2?: THREE.Mesh;
-
+  private resizeObserver?: ResizeObserver;
   private environmentTarget?: THREE.WebGLRenderTarget;
-
-  private animationFrameId = 0;
+  private material?: THREE.MeshPhysicalMaterial;
+  private rings: { mesh: THREE.Mesh<THREE.TorusGeometry>; config: RingConfig }[] = [];
 
   ngAfterViewInit(): void {
     const canvas = this.canvasRef.nativeElement;
 
-    this.scene = new THREE.Scene();
+    // Some browsers or computers have no WebGL. Show the page without the 3D scene instead of crashing.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    } catch (error) {
+      console.warn('WebGL is not available, so the 3D scene is skipped.', error);
+      return;
+    }
+    this.renderer = renderer;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    this.renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-    });
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+    camera.position.z = 8;
 
-    this.renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, 2)
-    );
+    // Match the drawing size to the canvas, and keep it matched when the window changes size.
+    const resize = (): void => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (width === 0 || height === 0) return;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    this.resizeObserver = new ResizeObserver(resize);
+    this.resizeObserver.observe(canvas);
 
-    this.renderer.setSize( window.innerWidth, window.innerHeight);
-    
-    this.camera = new THREE.PerspectiveCamera( 75,
-      window.innerWidth / window.innerHeight,
-      0.1,1000);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.enableZoom = false; // Let the mouse wheel scroll the page.
+    controls.enablePan = false;
+    canvas.style.touchAction = 'pan-y'; // Let phones swipe up and down to scroll the page.
+    this.controls = controls;
 
-    this.camera.position.z = 8;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.4));
 
-    this.controls = new OrbitControls(
-      this.camera,
-      this.renderer.domElement
-    );
-
-    this.controls.enableDamping = true;
-    this.controls.dampingFactor = 0.05;
-    this.controls.enableZoom = true;
-    this.controls.enablePan = false;
-
-    const ambientLight = new THREE.AmbientLight(
-      0xffffff,
-      0.4
-    );
-
-    this.scene.add(ambientLight);
-
-    const directionalLight = new THREE.DirectionalLight(
-      0xffffff,
-      3
-    );
-
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
     directionalLight.position.set(3, 4, 5);
+    scene.add(directionalLight);
 
-    this.scene.add(directionalLight);
-
-    this.atomGeometry = new THREE.TorusGeometry(
-      3,
-      0.1,
-      50,
-      3
-    );
-
-    this.atomMaterial = new THREE.MeshPhysicalMaterial({
+    this.material = new THREE.MeshPhysicalMaterial({
       color: 0x173bba,
       metalness: 0,
       roughness: 0.08,
@@ -112,142 +96,54 @@ export class Hero implements AfterViewInit, OnDestroy {
       wireframe: true,
     });
 
-    this.atom = new THREE.Mesh(
-      this.atomGeometry,
-      this.atomMaterial
-    );
-
-    this.atom.rotation.set(0.5, 0.3, 0);
-
-    this.scene.add(this.atom);
-
-    this.atomGeometry1 = new THREE.TorusGeometry(
-      1.2,
-      0.1,
-      50,
-      3
-    );
-
-    this.atomMaterial1 = new THREE.MeshPhysicalMaterial({
-      color: 0x173bba,
-      metalness: 0,
-      roughness: 0.08,
-      transmission: 1,
-      thickness: 0.5,
-      ior: 1.5,
-      transparent: true,
-      envMapIntensity: 2,
-      attenuationColor: new THREE.Color(0xd4af37),
-      attenuationDistance: 1.5,
-      side: THREE.DoubleSide,
-      wireframe: true,
-    });
-
-    this.atom1 = new THREE.Mesh(
-      this.atomGeometry1,
-      this.atomMaterial1
-    );
-
-    this.atom1.rotation.set(1.2, 0.5, 0.8);
-
-    this.scene.add(this.atom1);
-
-    this.atomGeometry2 = new THREE.TorusGeometry(
-      0.8,
-      0.1,
-      50,
-      3
-    );
-
-    this.atomMaterial2 = new THREE.MeshPhysicalMaterial({
-      color: 0x173bba,
-      metalness: 0,
-      roughness: 0.08,
-      transmission: 1,
-      thickness: 0.5,
-      ior: 1.5,
-      transparent: true,
-      envMapIntensity: 2,
-      attenuationColor: new THREE.Color(0xd4af37),
-      attenuationDistance: 1.5,
-      side: THREE.DoubleSide,
-      wireframe: true,
-    });
-
-    this.atom2 = new THREE.Mesh(
-      this.atomGeometry2,
-      this.atomMaterial2
-    );
-
-    this.atom2.rotation.set(0.8, 1.2, 1.5);
-
-    this.scene.add(this.atom2);
+    for (const config of RINGS) {
+      const mesh = new THREE.Mesh(
+        new THREE.TorusGeometry(config.radius, 0.1, 50, 3),
+        this.material
+      );
+      const [x, y, z] = config.rotation;
+      mesh.rotation.set(x, y, z);
+      scene.add(mesh);
+      this.rings.push({ mesh, config });
+    }
 
     const environment = new RoomEnvironment();
-
-    const pmremGenerator = new THREE.PMREMGenerator(
-      this.renderer
-    );
-
-    this.environmentTarget = pmremGenerator.fromScene(
-      environment
-    );
-
-    this.scene.environment = this.environmentTarget.texture;
-
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    this.environmentTarget = pmremGenerator.fromScene(environment);
+    scene.environment = this.environmentTarget.texture;
     environment.dispose();
     pmremGenerator.dispose();
 
-    const animate = (): void => {
-      this.animationFrameId = requestAnimationFrame(animate);
+    let previous = performance.now();
+    renderer.setAnimationLoop((now) => {
+      // Spin by elapsed time, so the rings turn at the same speed on 60 Hz and 144 Hz screens.
+      const frames = Math.min(Math.max((now - previous) / (1000 / 60), 0), 4);
+      previous = now;
+      const time = now * 0.001;
 
-      const time = performance.now() * 0.001;
-
-      if (this.atom) {
-        this.atom.rotation.x += 0.008;
-        this.atom.rotation.y += 0.006;
-        this.atom.rotation.z = Math.sin(time * 0.7) * 0.5;
-        this.atom.position.z = Math.sin(time * 0.7) * 0.5;
+      for (const { mesh, config } of this.rings) {
+        const wobble = Math.sin(time * config.wobbleSpeed + config.phase);
+        mesh.rotation.x += config.spin[0] * frames;
+        mesh.rotation.y += config.spin[1] * frames;
+        mesh.rotation.z = wobble * config.wobbleTilt;
+        mesh.position.z = wobble * config.wobbleDepth;
       }
 
-      if (this.atom1) {
-        this.atom1.rotation.x -= 0.006;
-        this.atom1.rotation.y += 0.009;
-        this.atom1.rotation.z = Math.sin(time * 0.9 + 2) * 0.6;
-        this.atom1.position.z = Math.sin(time * 0.9 + 2) * 0.7;
-      }
-
-      if (this.atom2) {
-        this.atom2.rotation.x += 0.004;
-        this.atom2.rotation.y -= 0.007;
-        this.atom2.rotation.z = Math.sin(time * 0.6 + 4) * 0.45;
-        this.atom2.position.z = Math.sin(time * 0.6 + 4) * 0.4;
-      }
-
-      this.controls?.update();
-
-      this.renderer.render(this.scene, this.camera);
-    };
-
-    animate();
+      controls.update();
+      renderer.render(scene, camera);
+    });
   }
 
   ngOnDestroy(): void {
-    cancelAnimationFrame(this.animationFrameId);
-
+    this.renderer?.setAnimationLoop(null);
+    this.resizeObserver?.disconnect();
     this.controls?.dispose();
 
-    this.atomGeometry?.dispose();
-    this.atomGeometry1?.dispose();
-    this.atomGeometry2?.dispose();
-
-    this.atomMaterial?.dispose();
-    this.atomMaterial1?.dispose();
-    this.atomMaterial2?.dispose();
-
+    for (const { mesh } of this.rings) {
+      mesh.geometry.dispose();
+    }
+    this.material?.dispose();
     this.environmentTarget?.dispose();
-
     this.renderer?.dispose();
   }
 }
-
