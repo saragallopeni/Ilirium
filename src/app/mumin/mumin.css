@@ -12,8 +12,9 @@
   background-color: transparent; 
   border: 1px solid #4b6cb7;
   border-radius: 20px;
-  
-
+  background-image: url('/hero1.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
 .mumin-info {
@@ -24,10 +25,16 @@
   gap: 12px;
 }
 
-.mumin-info img {
-  width: 100%;
-  aspect-ratio: 3 / 4;    
-  object-fit: cover;       
+.mumin-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 3rem;
 }
 
 .mumin-info h2 {
@@ -40,4 +47,3 @@
   font-size: 0.9rem;
   color: #c5c9d2;
 }
-
