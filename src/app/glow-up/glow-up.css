@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+.glow-up {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+
+
+}
+.members {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 2rem; 
+  align-items: start;                    
+  padding: 4rem 6rem;
+  border: 2px solid red;   
+}              
+.coin{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 2rem;
+    border-radius: 10%;
+    width: 80vw;
+    height: 70vh;
+    border: 2px solid yellow;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 3rem;
+  font-family: 'Cinzel', serif;
+  color: #fff;
+}
+
+.info h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.info .lead {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #ffc94d;               
+  margin: 0;
+}
+
+.poem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid #ffc94d;  
+}
+
+.poem p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.glow {
+  color: #ffc94d;
+  text-shadow: 0 0 12px rgba(255, 201, 77, 0.6);
+}

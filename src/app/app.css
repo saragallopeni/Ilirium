@@ -1,4 +1,11 @@
+/* app.css */
 .main {
-  margin: 0;
-  padding: 0;
+  background-image: url('/dark4.jpg');
+  background-size: cover;
+  box-sizing: border-box;
 }
+.slider {
+  display: block;
+  position: relative;
+  background-image: url('/dark4.jpg');
+  background-size: cover;}

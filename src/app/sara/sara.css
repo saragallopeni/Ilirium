@@ -5,15 +5,15 @@
   justify-content: center;
   width: 100%;
   min-height: 300px;
-  padding: 20px;
+  padding: 5%;
   box-sizing: border-box;
   font-family: 'Cinzel';
   color: white;
-  border-top: 3px solid #4b6cb7;
+  background-color: transparent; 
+  border: 1px solid #4b6cb7;
   border-radius: 20px;
-  background-image: url('/hero1.jpg');
-  background-size: cover;
-  background-position: center;
+  
+
 }
 
 .sara-info {
@@ -25,11 +25,9 @@
 }
 
 .sara-info img {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  width: 100%;
+  aspect-ratio: 3 / 4;    
+  object-fit: cover;      
 }
 
 .sara-info h2 {
