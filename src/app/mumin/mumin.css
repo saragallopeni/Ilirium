@@ -91,3 +91,23 @@
   border-color: #ffc94d;
   box-shadow: 0 0 12px rgba(255, 201, 77, 0.3);
 }
+.sara {
+  justify-content: flex-start;   /* start from the top instead of centering */
+}
+
+.sara-info {
+  flex: 1;
+  width: 100%;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8em;             /* room for two lines, so every card matches */
+  line-height: 1.4;
+}
+
+.links {
+  margin-top: auto;              /* links always sit at the bottom */
+}
