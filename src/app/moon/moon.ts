@@ -4,6 +4,7 @@ import {
   ElementRef,
   OnDestroy,
   ViewChild,
+  input,
 } from '@angular/core';
 
 import * as THREE from 'three';
@@ -14,8 +15,11 @@ import * as THREE from 'three';
   imports: [],
   templateUrl: './moon.html',
   styleUrl: './moon.css',
+  host: { '[class.compact]': 'compact()' },
 })
 export class Moon implements AfterViewInit, OnDestroy {
+  compact = input(false);
+
 
   @ViewChild('scene')
   canvasRef!: ElementRef<HTMLCanvasElement>;
