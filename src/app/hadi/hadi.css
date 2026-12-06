@@ -1,19 +1,22 @@
+:host {
+  display: block;
+}
+
 .hadi {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
+  height: 100%;
   min-height: 300px;
-  padding: 5%;
+  padding: 8%;
   box-sizing: border-box;
-  font-family: 'Cinzel';
+  font-family: 'Cinzel', serif;
   color: white;
-  background-color: transparent; 
+  background-color: transparent;
   border: 1px solid #4b6cb7;
   border-radius: 20px;
-  
-
 }
 
 .hadi-info {
@@ -26,8 +29,11 @@
 
 .hadi-info img {
   width: 100%;
-  aspect-ratio: 3 / 4;    
-  object-fit: cover;       
+  max-width: 220px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
 }
 
 .hadi-info h2 {
@@ -40,4 +46,3 @@
   font-size: 0.9rem;
   color: #c5c9d2;
 }
-

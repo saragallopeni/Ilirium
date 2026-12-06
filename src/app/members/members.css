@@ -8,39 +8,34 @@
   border-radius: 5%;
   padding: 80px 24px;
   box-sizing: border-box;
-  box-shadow:3px 1px 8px 2px  rgb(73, 80, 134);
+  box-shadow: 3px 1px 8px 2px rgb(73, 80, 134);
 }
-
 
 .members-heading {
   font-family: 'Cinzel', serif;
   text-align: center;
   font-size: clamp(1.8rem, 4vw, 3.5rem);
   font-weight: 400;
-
-}
-
-.members-heading h2 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(1.8rem, 4vw, 3.5rem);
-  font-weight: 400;
-  color: #ffffff;
-  letter-spacing: 0.04em;
 }
 
 .members-heading p {
   margin-top: 14px;
-  font-family: 'Cinzel';
+  font-family: 'Cinzel', serif;
   font-size: 1rem;
   color: #b8bec9;
 }
 
 .members-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 3rem auto 0;
 }
 
-
-  
+@media (max-width: 700px) {
+  .members-container {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+}

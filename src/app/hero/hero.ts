@@ -1,13 +1,15 @@
 import {
-  Component
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild
 } from '@angular/core';
 
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Members } from '../members/members';
 
-/** The three rings of the "atom": size, starting angle and how each one moves. */
 const RINGS = [
   { radius: 3, rotation: [0.5, 0.3, 0], spin: [0.008, 0.006], wobbleSpeed: 0.7, phase: 0, wobbleTilt: 0.5, wobbleDepth: 0.5 },
   { radius: 1.2, rotation: [1.2, 0.5, 0.8], spin: [-0.006, 0.009], wobbleSpeed: 0.9, phase: 2, wobbleTilt: 0.6, wobbleDepth: 0.7 },
@@ -35,7 +37,6 @@ export class Hero implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const canvas = this.canvasRef.nativeElement;
 
-    // Some browsers or computers have no WebGL. Show the page without the 3D scene instead of crashing.
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -44,24 +45,24 @@ export class Hero implements AfterViewInit, OnDestroy {
       return;
     }
     this.renderer = renderer;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
+   
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
-    camera.position.z = 8;
+    camera.position.z = 1;
 
-    // Match the drawing size to the canvas, and keep it matched when the window changes size.
+    const holder = canvas.parentElement!;
     const resize = (): void => {
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      if (width === 0 || height === 0) return;
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    };
-    resize();
-    this.resizeObserver = new ResizeObserver(resize);
-    this.resizeObserver.observe(canvas);
+    const w = holder.clientWidth;
+    const h = holder.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  this.resizeObserver = new ResizeObserver(resize);
+  this.resizeObserver.observe(holder);
+  resize();
+
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;

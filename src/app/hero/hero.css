@@ -1,45 +1,59 @@
-:host{
+:host {
   display: block;
-  position: sticky;
-  top: 0;
-  z-index: 0;
 }
-.hero{
+
+.hero {
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding:  0 6rem;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100vh;
+  min-height: 560px;
   overflow: hidden;
-  color: #fff;
-  font-family: 'Cinzel';
 }
-.hero-content{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.6rem;
+
+.canvas-holder {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.5rem;
   text-align: center;
-  max-width: 720px;
-  padding: 4rem;
+  font-family: 'Cinzel', serif;
+  color: #fff;
+  pointer-events: none; /* lets you still drag the rings behind the text */
 }
-.eye{
-  font-size: 4rem;
-  letter-spacing: .55rem;
-  text-transform: uppercase;
-  opacity: .7;
-  margin-bottom: .5rem;
+
+.tagline {
+  margin-bottom: 0.5rem;
+  font-family: 'Italianno', cursive;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: #ffc94d;
 }
-.logo{
-  font-size: clamp(5rem, 12vw, 10rem);
-  letter-spacing: .18em;
-  margin: 0;
+
+.logo {
+  padding-left: 0.18em;
+  font-size: clamp(3rem, 12vw,129rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 40px rgba(255, 201, 77, 0.35);
 }
-.description{
-  max-width: 520px;
+
+.description {
+  max-width: 36ch;
+  margin: 1.5rem auto 0;
   font-size: 1.1rem;
-  line-height: 1.9;
-  opacity: .85;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #fff;
+  text-shadow: 0 0 10px #05060b, 0 0 20px #05060b, 0 0 30px #05060b;
 }

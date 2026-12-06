@@ -1,20 +1,22 @@
+:host {
+  display: block;
+}
+
 .mumin {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
+  height: 100%;
   min-height: 300px;
-  padding: 5%;
+  padding: 8%;
   box-sizing: border-box;
-  font-family: 'Cinzel';
+  font-family: 'Cinzel', serif;
   color: white;
-  background-color: transparent; 
+  background-color: transparent;
   border: 1px solid #4b6cb7;
   border-radius: 20px;
-  background-image: url('/hero1.jpg');
-  background-size: cover;
-  background-position: center;
 }
 
 .mumin-info {
@@ -25,16 +27,13 @@
   gap: 12px;
 }
 
-.mumin-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 140px;
-  height: 140px;
+.mumin-info img {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 3rem;
 }
 
 .mumin-info h2 {
