@@ -48,7 +48,7 @@ export class Hero implements AfterViewInit, OnDestroy {
    
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
-    camera.position.z = 1;
+    camera.position.z = 5;
 
     const holder = canvas.parentElement!;
     const resize = (): void => {

@@ -63,3 +63,44 @@
   color: #ffc94d;
   text-shadow: 0 0 12px rgba(255, 201, 77, 0.6);
 }
+
+
+@media (max-width: 800px) {
+  .coin {
+    grid-template-columns: 1fr;
+    gap: 0;
+    width: 100%;
+    min-height: auto;
+    padding: 2rem 0;
+  }
+
+  app-coin {
+    height: 55vw;
+    min-height: 260px;
+    max-height: 420px;
+  }
+
+  .info {
+    padding: 1.5rem;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .info h2 {
+    letter-spacing: 0.12em;
+  }
+
+  .info .lead {
+    font-size: 1.05rem;
+  }
+
+  .poem {
+    padding-left: 1rem;
+    text-align: left;
+  }
+
+  .poem p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+}
