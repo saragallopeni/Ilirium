@@ -105,7 +105,7 @@ export class Moon implements AfterViewInit, OnDestroy {
       map: moonTexture,
       metalness: 0,
       roughness: 1,
-      wireframe: true,
+      // wireframe: true,
     });
 
     this.moon = new THREE.Mesh(
