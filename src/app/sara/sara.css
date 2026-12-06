@@ -34,6 +34,9 @@
   object-fit: cover;
   object-position: top center;
   border-radius: 50%;
+    border: 2px solid rgba(255, 201, 77, 0.7);
+  box-shadow: 0 0 24px rgba(255, 201, 77, 0.2);
+  filter: grayscale(1);
 }
 
 .sara-info h2 {
@@ -45,4 +48,46 @@
   font-family: sans-serif;
   font-size: 0.9rem;
   color: #c5c9d2;
+}
+.role {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.story {
+  max-width: 28ch;
+  margin: 0.25rem 0 0;
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #e6e8ee;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: block;
+  padding: 0.25rem 0.85rem;
+  font-family: sans-serif;
+  font-size: 0.8rem;
+  color: #ffc94d;
+  text-decoration: none;
+  border: 1px solid rgba(75, 108, 183, 0.7);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  border-color: #ffc94d;
+  box-shadow: 0 0 12px rgba(255, 201, 77, 0.3);
 }

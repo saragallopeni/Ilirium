@@ -1,63 +1,58 @@
 :host {
   display: block;
-  width: 100%;
 }
 
 .create {
-  width: 100%;
-  padding: 2rem 0 4rem;
-  box-sizing: border-box;
+  padding: 5rem 2rem;
 }
 
-.create h1 {
-  font-size: clamp(2rem, 4vw, 2.2rem);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin: 0;
-  color: white;
-  font-family: 'Cinzel', serif;
+h1 {
+  margin-bottom: 2rem;
   text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
   font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+app-create-scene {
+  max-width: 1200px;
+  margin: 0 auto 3rem;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
-  width: 80vw;
-  margin: 2rem auto 0;
-  height: auto;
-  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.portfolio-card-preview {
-  position: relative;
-  width: 100%;
-  height: 280px;
-  overflow: hidden;
-  border-radius: 16px;
+.projects {
+  max-width: 1200px;
+  margin: 6rem auto 0;
+  scroll-margin-top: 2rem;  
 }
-@media (max-width: 1024px) {
-.grid {
-grid-template-columns: repeat(2, minmax(0, 1fr));
-width: 90%;
+
+.projects h2 {
+  margin: 0 0 2.5rem;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #fff;             
 }
+
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
 }
 
 @media (max-width: 600px) {
-.create {
-padding: 2rem 0;
-}
-
-.create h1 {
-font-size: 1.5rem;
-letter-spacing: 0.1em;
-}
-
-.grid {
-grid-template-columns: minmax(0, 1fr);
-width: 88%;
-gap: 1.5rem;
-margin-top: 1.5rem;
-}
+  .create {
+    padding: 3rem 1rem;
+  }
 }

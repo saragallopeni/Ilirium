@@ -18,6 +18,8 @@
       imageAlt="Shembull faqeje web"
       description="Faqe që hapen shpejt dhe punojnë në çdo ekran."
       [tags]="['Angular', 'React', 'Node.js', 'mySQL', 'Prisma']"
+      link="#web"
+      linkText="Shiko projektet"
     />
 
     <app-portfolio-card
@@ -35,7 +37,27 @@
       description="Skena interaktive me Three.js, si hëna në faqen tuaj."
       [tags]="['Three.js', 'WebGL']"
     >
-    <app-moon />
+      <app-moon [compact]="true" />
     </app-portfolio-card>
+  </div>
+
+  <div class="projects" id="web">
+    <h2>Zhvillim web</h2>
+
+    <div class="live-grid">
+  <app-live-preview
+    title="Dimension"
+    url="https://dimension-seven.vercel.app"
+    poster="phone.png"
+    description=""
+  />
+
+  <app-live-preview
+    title="Glowing Eye"
+    url="https://glowing-eye-nine.vercel.app"
+    poster="/eye.png"
+    description=""
+  />
+</div>
   </div>
 </section>

@@ -3,13 +3,16 @@
 }
 
 .members {
-  position: relative;
-  width: 100%;
-  margin-top: 2rem;
-  border-radius: 5%;
-  padding: 80px 24px;
-  box-sizing: border-box;
-  box-shadow: 3px 1px 8px 2px rgb(73, 80, 134);
+  padding: 3rem 24px;     
+}
+
+.members-heading h2 {
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #fff;
 }
 
 .members-heading {

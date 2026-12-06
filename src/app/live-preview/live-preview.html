@@ -1,0 +1,22 @@
+<figure class="box">
+  <div class="screen">
+    @if (opened()) {
+      <iframe [src]="safeUrl()" [title]="title()"></iframe>
+    } @else {
+      <button type="button" class="poster" (click)="opened.set(true)">
+        @if (poster()) {
+          <img [src]="poster()" alt="" />
+        }
+        <span class="open">Hape live</span>
+      </button>
+    }
+  </div>
+
+  <figcaption>
+    <h3>{{ title() }}</h3>
+    @if (description()) {
+      <p>{{ description() }}</p>
+    }
+    <a [href]="url()" target="_blank" rel="noopener">Hape në faqe të re</a>
+  </figcaption>
+</figure>
