@@ -21,6 +21,7 @@ app-create-scene {
   margin: 0 auto 3rem;
 }
 
+/* Row 1: the four cards */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -29,10 +30,11 @@ app-create-scene {
   margin: 0 auto;
 }
 
+/* Row 2: live projects */
 .projects {
   max-width: 1200px;
   margin: 6rem auto 0;
-  scroll-margin-top: 2rem;  
+  scroll-margin-top: 2rem;
 }
 
 .projects h2 {
@@ -42,17 +44,56 @@ app-create-scene {
   font-size: clamp(1.5rem, 3vw, 2.4rem);
   font-weight: 400;
   letter-spacing: 0.08em;
-  color: #fff;             
+  color: #fff;
 }
 
 .live-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.5rem;
 }
 
+/* Tablets: the live projects stack */
+@media (max-width: 800px) {
+  .live-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects {
+    margin-top: 4rem;
+  }
+}
+
+/* Phones */
 @media (max-width: 600px) {
   .create {
     padding: 3rem 1rem;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  app-create-scene {
+    margin-bottom: 2rem;
+  }
+
+  /* one card per row, never wider than 340px, centered */
+  .grid {
+    grid-template-columns: minmax(0, 340px);
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .projects {
+    margin-top: 3.5rem;
+  }
+
+  .projects h2 {
+    margin-bottom: 1.75rem;
+  }
+
+  .live-grid {
+    gap: 2rem;
   }
 }

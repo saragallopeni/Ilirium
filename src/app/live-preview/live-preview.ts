@@ -17,4 +17,12 @@ export class LivePreview {
   opened = signal(false);
 
   safeUrl = computed(() => this.sanitizer.bypassSecurityTrustResourceUrl(this.url()));
+
+  open(): void {
+  if (window.matchMedia('(max-width: 700px)').matches) {
+    window.open(this.url(), '_blank', 'noopener');
+    return;
+  }
+  this.opened.set(true);
+}
 }

@@ -3,7 +3,7 @@
     @if (opened()) {
       <iframe [src]="safeUrl()" [title]="title()"></iframe>
     } @else {
-      <button type="button" class="poster" (click)="opened.set(true)">
+      <button type="button" class="poster" (click)="open()">
         @if (poster()) {
           <img [src]="poster()" alt="" />
         }
