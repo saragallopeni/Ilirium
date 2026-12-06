@@ -1,0 +1,40 @@
+<p>contact works!</p>
+<section class="contact" id="kontakt">
+  <h2>Të flasim?</h2>
+  <p class="lead">Keni nji ide? Na shkruni e e bâjmë diell.</p>
+
+  <form (submit)="send($event)">
+    <label>
+      Emri
+      <input type="text" name="name" autocomplete="name" required />
+    </label>
+
+    <label>
+      Emaili
+      <input type="email" name="email" autocomplete="email" required />
+    </label>
+
+    <label>
+      Mesazhi
+      <textarea name="message" required></textarea>
+    </label>
+
+    <!-- fusha kundër spam-it, mos e fshi -->
+    <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <button type="submit" [disabled]="status() === 'sending'">
+      {{ status() === 'sending' ? 'Po dërgohet...' : 'Dërgo' }}
+    </button>
+
+    <p class="note" aria-live="polite">
+      @if (status() === 'sent') {
+        <span class="ok">Faleminderit! Mesazhi u dërgua, do t'ju përgjigjemi shpejt.</span>
+      }
+      @if (status() === 'error') {
+        <span class="err">Diçka shkoi keq. Provo prap pas pak.</span>
+      }
+    </p>
+  </form>
+
+  <p class="footer">© 2026 ILIRIUM · Tri mendje. Një vizion.</p>
+</section>
