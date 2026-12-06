@@ -1,3 +1,41 @@
-<div>
-    <h1>Çfarë krijojmë?</h1>
-</div>
+<section class="create">
+  <h1>Çfarë krijojmë?</h1>
+
+  <app-create-scene />
+
+  <div class="grid">
+    <app-portfolio-card
+      title="Dizajn kreativ"
+      image="/dizajn.jpg"
+      imageAlt="Shembull dizajni kreativ"
+      description="Identitet vizual, logo dhe materiale që duken si ju."
+      [tags]="['Branding', 'Adobe Photoshop', 'AI Video Creation']"
+    />
+
+    <app-portfolio-card
+      title="Zhvillim web"
+      image="/web.jpg"
+      imageAlt="Shembull faqeje web"
+      description="Faqe që hapen shpejt dhe punojnë në çdo ekran."
+      [tags]="['Angular', 'React', 'Node.js', 'mySQL', 'Prisma']"
+    />
+
+    <app-portfolio-card
+      title="Analizë të dhënash"
+      image="/data.jpg"
+      imageAlt="Shembull analize të dhënash"
+      description="Numra të ndërlikuar, kthyer në grafikë që kuptohen."
+      [tags]="['SPSS', 'Excel']"
+    />
+
+    <app-portfolio-card
+      title="Dizajn 3D"
+      image=""
+      imageAlt="Shembull skene 3D"
+      description="Skena interaktive me Three.js, si hëna në faqen tuaj."
+      [tags]="['Three.js', 'WebGL']"
+    >
+    <app-moon />
+    </app-portfolio-card>
+  </div>
+</section>

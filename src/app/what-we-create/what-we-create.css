@@ -1,4 +1,39 @@
+:host {
+  display: block;
+  width: 100%;
+}
 
-h1{
-    color: white;
+.create {
+  width: 100%;
+  padding: 2rem 0 4rem;
+  box-sizing: border-box;
+}
+
+.create h1 {
+  font-size: clamp(2rem, 4vw, 2.2rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0;
+  color: white;
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  font-weight: 400;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  width: 80vw;
+  margin: 2rem auto 0;
+  height: auto;
+  align-items: stretch;
+}
+
+.portfolio-card-preview {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 16px;
 }

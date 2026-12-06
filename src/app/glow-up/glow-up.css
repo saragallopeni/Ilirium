@@ -65,6 +65,7 @@
 }
 
 
+
 @media (max-width: 800px) {
   .coin {
     grid-template-columns: 1fr;

@@ -1,0 +1,35 @@
+<article class="card">
+<div class="frame">
+  <div class="arch">
+    @if (image()) {
+      <img [src]="image()" [alt]="imageAlt()" loading="lazy" />
+    } @else {
+      <ng-content></ng-content>
+    }
+  </div>
+</div>
+
+  <div class="body">
+    <h3>{{ title() }}</h3>
+
+    @if (category()) {
+      <p class="category">{{ category() }}</p>
+    }
+
+    @if (description()) {
+      <p class="desc">{{ description() }}</p>
+    }
+
+    @if (tags().length) {
+      <ul class="tags">
+        @for (tag of tags(); track tag) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+    }
+
+    @if (link()) {
+      <a class="view" [href]="link()">{{ linkText() }}</a>
+    }
+  </div>
+</article>

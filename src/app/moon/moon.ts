@@ -73,14 +73,14 @@ export class Moon implements AfterViewInit, OnDestroy {
 
     const ambientLight = new THREE.AmbientLight(
       0xffffff,
-      0.1
+      1
     );
 
     this.scene.add(ambientLight);
 
     const directionalLight = new THREE.DirectionalLight(
       0x9bbcff,
-      5
+      8
     );
 
     directionalLight.position.set(5, 2, 0);
@@ -93,14 +93,15 @@ export class Moon implements AfterViewInit, OnDestroy {
 
     this.moonGeometry = new THREE.SphereGeometry(
       1,
-      96,
-      96
+      50,
+      50
     );
 
     this.moonMaterial = new THREE.MeshPhysicalMaterial({
       map: moonTexture,
       metalness: 0,
       roughness: 1,
+      wireframe: true,
     });
 
     this.moon = new THREE.Mesh(
@@ -138,7 +139,10 @@ export class Moon implements AfterViewInit, OnDestroy {
       this.animationFrameId = requestAnimationFrame(animate);
 
       if (this.moon) {
-        this.moon.rotation.y += 0.002;
+        this.moon.rotation.y += 0.009;
+        this.moon.rotation.x += 0.008;
+
+
       }
 
       this.renderer.render(this.scene, this.camera);
