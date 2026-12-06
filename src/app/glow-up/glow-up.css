@@ -11,14 +11,14 @@
 
 }
             
-.coin{
+/* .coin{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-gap: 2rem;
     border-radius: 10%;
     width: 80vw;
     height: 70vh;
-}
+} */
 
 .info {
   display: flex;

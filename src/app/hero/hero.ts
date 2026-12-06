@@ -9,6 +9,7 @@ import {
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { Coin } from '../coin/coin';
 
 const RINGS = [
   { radius: 3, rotation: [0.5, 0.3, 0], spin: [0.008, 0.006], wobbleSpeed: 0.7, phase: 0, wobbleTilt: 0.5, wobbleDepth: 0.5 },
@@ -20,7 +21,7 @@ type RingConfig = (typeof RINGS)[number];
 
 @Component({
   selector: 'app-hero',
-  imports: [],
+  imports: [Coin],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })

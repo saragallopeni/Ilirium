@@ -1,24 +1,6 @@
-
 .canvas-moon {
   width: 50vw;
   height: 50vh;
   position: absolute;
-
-}
-.moon-sec{
-  background-image: url('/stars.jpg');
-  background-size: cover;
-  background-position: center;
-  width: 100vw;
-  height: 180vh;
-}
-
-.text{
-  position: absolute;
-  color: white;
-  top: 125vh;
-  left: 5vw;
-  font-family: 'Cinzel';
-  font-size: clamp(1rem, 1vw, 1rem);
 
 }
