@@ -37,3 +37,27 @@
   overflow: hidden;
   border-radius: 16px;
 }
+@media (max-width: 1024px) {
+.grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+width: 90%;
+}
+}
+
+@media (max-width: 600px) {
+.create {
+padding: 2rem 0;
+}
+
+.create h1 {
+font-size: 1.5rem;
+letter-spacing: 0.1em;
+}
+
+.grid {
+grid-template-columns: minmax(0, 1fr);
+width: 88%;
+gap: 1.5rem;
+margin-top: 1.5rem;
+}
+}
